@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light theme with sophisticated gradients */
+    --background: 248 250 252;
+    --foreground: 15 23 42;
+    --card: 255 255 255;
+    --card-foreground: 15 23 42;
+    --popover: 255 255 255;
+    --popover-foreground: 15 23 42;
+    
+    /* Gradient primary colors - Indigo to Purple to Cyan */
+    --primary: 79 70 229;
+    --primary-foreground: 248 250 252;
+    --secondary: 124 58 237;
+    --secondary-foreground: 248 250 252;
+    --accent: 8 145 178;
+    --accent-foreground: 248 250 252;
+    
+    --muted: 241 245 249;
+    --muted-foreground: 100 116 139;
+    --destructive: 239 68 68;
+    --destructive-foreground: 248 250 252;
+    
+    --border: 226 232 240;
+    --input: 226 232 240;
+    --ring: 79 70 229;
+    
+    --radius: 0.75rem;
+    
+    /* Chart colors with gradient theme */
+    --chart-1: 79 70 229;
+    --chart-2: 124 58 237;
+    --chart-3: 8 145 178;
+    --chart-4: 168 85 247;
+    --chart-5: 14 165 233;
+  }
+
+  .dark {
+    /* Dark theme with sophisticated gradients */
+    --background: 3 7 18;
+    --foreground: 248 250 252;
+    --card: 15 23 42;
+    --card-foreground: 248 250 252;
+    --popover: 15 23 42;
+    --popover-foreground: 248 250 252;
+    
+    /* Enhanced gradient colors for dark mode */
+    --primary: 129 140 248;
+    --primary-foreground: 15 23 42;
+    --secondary: 196 181 253;
+    --secondary-foreground: 15 23 42;
+    --accent: 34 211 238;
+    --accent-foreground: 15 23 42;
+    
+    --muted: 30 41 59;
+    --muted-foreground: 148 163 184;
+    --destructive: 248 113 113;
+    --destructive-foreground: 15 23 42;
+    
+    --border: 30 41 59;
+    --input: 30 41 59;
+    --ring: 129 140 248;
+    
+    --chart-1: 129 140 248;
+    --chart-2: 196 181 253;
+    --chart-3: 34 211 238;
+    --chart-4: 221 214 254;
+    --chart-5: 94 234 212;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground transition-colors duration-300 ease-in-out;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
+    min-height: 100vh;
+  }
+  
+  .dark body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%, #475569 75%, #64748b 100%);
+  }
+
+  /* Smooth theme transitions */
+  * {
+    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/20 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/40;
+  }
+
+  /* Glass morphism effects */
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .dark .glass {
+    background: rgba(15, 23, 42, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
